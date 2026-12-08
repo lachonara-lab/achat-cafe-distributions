@@ -154,7 +154,7 @@ img{max-width:100%}
 </div>
 <div class="row">
 <label>Date souhaitée<input type="date" id="rdv-date" name="Date" required></label>
-<label>Créneau<input type="text" id="rdv-slot" name="Creneau" list="rdv-slots" placeholder="09:30" required autocomplete="off"><datalist id="rdv-slots"></datalist></label>
+<label>Créneau<select id="rdv-slot" name="Creneau" required><option value="">Choisir un créneau</option></select></label>
 </div>
 <label>Précisions (facultatif)<textarea name="Message" placeholder="Adresse du commerce, nombre de cafés par jour, type de machine…"></textarea></label>
 <button type="submit">Demander ce créneau</button>
@@ -169,7 +169,9 @@ img{max-width:100%}
 (function(){
   var slots=[],h,m;
   for(h=9;h<=17;h++){for(m=0;m<60;m+=30){var t=h*60+m;if((t>=9*60+30 && t<=12*60) || (t>=14*60 && t<=17*60+30)){var hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0');slots.push(hh+':'+mm);}}}
-  var dl=document.getElementById('rdv-slots');slots.forEach(function(s){var o=document.createElement('option');o.value=s;dl.appendChild(o);});
+  var sel=document.getElementById('rdv-slot');slots.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+  var form=sel.closest('form');
+  form.addEventListener('submit',function(ev){if(!sel.value||slots.indexOf(sel.value)===-1){ev.preventDefault();alert('Choisissez un créneau propose dans la liste.');return;}var day=new Date(d.value+'T12:00:00').getDay();if(!d.value||day===0||day===6){ev.preventDefault();alert('Choisissez une date du lundi au vendredi.');}});
   var d=document.getElementById('rdv-date');
   if(d){var today=new Date(),iso=today.toISOString().slice(0,10);d.min=iso;var max=new Date(today.getFullYear(),today.getMonth()+1,today.getDate());d.max=max.toISOString().slice(0,10);
     d.addEventListener('change',function(){var day=new Date(d.value+'T12:00:00').getDay();if(day===0||day===6){alert('Choisissez un jour de semaine, du lundi au vendredi.');d.value='';}});}
