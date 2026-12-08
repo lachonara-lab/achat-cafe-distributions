@@ -60,6 +60,8 @@ img{max-width:100%}
 .form button:hover{filter:brightness(1.06)}
 .rdv-box{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
 .rdv-box iframe{width:100%;min-height:680px;border:0;border-radius:14px;background:#fff}
+
+.rdv-note{text-align:center;color:var(--muted);margin:0 auto 26px;max-width:52ch}
 </style>
 </head>
 <body>
@@ -132,8 +134,44 @@ img{max-width:100%}
 <label class="consent"><input type="checkbox" name="Consentement" value="oui" required><span>J'accepte que mes coordonnées soient utilisées pour être recontacté au sujet de ma demande.</span></label>
 <button type="submit">Envoyer ma demande</button>
 </form></section>
+
+<section class="w" id="rendez-vous"><h2>Prendre rendez-vous</h2>
+<p class="sub">Choisissez un créneau de 30 minutes, du lundi au vendredi entre 9h30 et 17h30. Nous confirmons le rendez-vous par e-mail.</p>
+<form class="form" action="https://formsubmit.co/sas.acdistributions@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Demande de rendez-vous depuis sasacd.com">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://sasacd.com/?rdv=1">
+<div class="row">
+<label>Nom et prénom<input type="text" name="Nom" autocomplete="name" required></label>
+<label>Société<input type="text" name="Societe" autocomplete="organization"></label>
+</div>
+<div class="row">
+<label>E-mail<input type="email" name="Email" autocomplete="email" required></label>
+<label>Téléphone<input type="tel" name="Telephone" autocomplete="tel" required></label>
+</div>
+<div class="row">
+<label>Date souhaitée<input type="date" id="rdv-date" name="Date" required></label>
+<label>Créneau<input type="text" id="rdv-slot" name="Creneau" list="rdv-slots" placeholder="09:30" required autocomplete="off"><datalist id="rdv-slots"></datalist></label>
+</div>
+<label>Précisions (facultatif)<textarea name="Message" placeholder="Adresse du commerce, nombre de cafés par jour, type de machine…"></textarea></label>
+<button type="submit">Demander ce créneau</button>
+</form>
+<p class="rdv-note">Vous recevrez une confirmation par e-mail. Pour un besoin urgent, appelez le 06 61 08 25 48.</p>
+</section>
 </main>
 <footer class="band"><div class="w note" style="padding-block:24px">SAS Achat Café Distributions, au capital de 1 000 €. Siège social : 40 allée d’Origny, 93370 Montfermeil. SIREN 917 943 060.</div></footer>
 
+
+<script>
+(function(){
+  var slots=[],h,m;
+  for(h=9;h<=17;h++){for(m=0;m<60;m+=30){var t=h*60+m;if(t>=9*60+30 && t<=17*60+30){var hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0');slots.push(hh+':'+mm);}}}
+  var dl=document.getElementById('rdv-slots');slots.forEach(function(s){var o=document.createElement('option');o.value=s;dl.appendChild(o);});
+  var d=document.getElementById('rdv-date');
+  if(d){var today=new Date(),iso=today.toISOString().slice(0,10);d.min=iso;
+    d.addEventListener('change',function(){var day=new Date(d.value+'T12:00:00').getDay();if(day===0||day===6){alert('Choisissez un jour de semaine, du lundi au vendredi.');d.value='';}});}
+})();
+</script>
 </body>
 </html>
