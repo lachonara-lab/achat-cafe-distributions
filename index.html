@@ -62,6 +62,12 @@ img{max-width:100%}
 .rdv-box iframe{width:100%;min-height:680px;border:0;border-radius:14px;background:#fff}
 
 .rdv-note{text-align:center;color:var(--muted);margin:0 auto 26px;max-width:52ch}
+
+/* Bandeau de navigation fixe */
+header nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(27,16,11,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(20px,calc((100vw - 1040px)/2));}
+body{padding-top:58px}
+section[id]{scroll-margin-top:74px}
+@media(max-width:640px){.links{gap:14px}.links a{font-size:.92rem}}
 </style>
 </head>
 <body>
