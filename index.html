@@ -117,11 +117,12 @@ img{max-width:100%}
 <section class="w" id="contact"><h2>Contact</h2><p class="sub">Une question sur un café ou une machine ?</p>
 <div class="infos"><div><b>Téléphone</b><a href="tel:+33661082548" style="color:inherit">06 61 08 25 48</a></div><div><b>E-mail</b><span style="overflow-wrap:anywhere"><a href="mailto:sas.acdistributions@gmail.com" style="color:inherit">sas.acdistributions@gmail.com</a></span></div><div><b>Adresse</b>23 avenue des Frères Lumière<br>93370 Montfermeil</div></div>
 <h3 style="margin:48px 0 18px;text-align:center">Écrivez-nous</h3>
-<form class="form" action="https://formsubmit.co/sas.acdistributions@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Nouvelle demande depuis sasacd.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://sasacd.com/?envoye=1">
+<form class="form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="971f132c-6b36-41e7-a7e2-d163c43f378a">
+<input type="hidden" name="subject" value="Nouvelle demande depuis sasacd.com">
+<input type="hidden" name="from_name" value="Site Achat Café Distributions">
+<input type="hidden" name="redirect" value="https://sasacd.com/?envoye=1">
+<input type="checkbox" name="botcheck" style="display:none">
 <div class="row">
 <label>Nom et prénom<input type="text" name="Nom" autocomplete="name" required></label>
 <label>Société<input type="text" name="Societe" autocomplete="organization"></label>
@@ -137,11 +138,12 @@ img{max-width:100%}
 
 <section class="w" id="rendez-vous"><h2>Prendre rendez-vous</h2>
 <p class="sub">Choisissez un créneau de 30 minutes, du lundi au vendredi de 9h30 à 12h et de 14h à 17h30, jusqu'à un mois à l'avance. Nous confirmons le rendez-vous par e-mail.</p>
-<form class="form" action="https://formsubmit.co/sas.acdistributions@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Demande de rendez-vous depuis sasacd.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://sasacd.com/?rdv=1">
+<form class="form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="971f132c-6b36-41e7-a7e2-d163c43f378a">
+<input type="hidden" name="subject" value="Demande de rendez-vous depuis sasacd.com">
+<input type="hidden" name="from_name" value="Site Achat Café Distributions">
+<input type="hidden" name="redirect" value="https://sasacd.com/?rdv=1">
+<input type="checkbox" name="botcheck" style="display:none">
 <div class="row">
 <label>Nom et prénom<input type="text" name="Nom" autocomplete="name" required></label>
 <label>Société<input type="text" name="Societe" autocomplete="organization"></label>
