@@ -136,7 +136,7 @@ img{max-width:100%}
 </form></section>
 
 <section class="w" id="rendez-vous"><h2>Prendre rendez-vous</h2>
-<p class="sub">Choisissez un créneau de 30 minutes, du lundi au vendredi entre 9h30 et 17h30. Nous confirmons le rendez-vous par e-mail.</p>
+<p class="sub">Choisissez un créneau de 30 minutes, du lundi au vendredi de 9h30 à 12h et de 14h à 17h30, jusqu'à un mois à l'avance. Nous confirmons le rendez-vous par e-mail.</p>
 <form class="form" action="https://formsubmit.co/sas.acdistributions@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="Demande de rendez-vous depuis sasacd.com">
 <input type="hidden" name="_template" value="table">
@@ -166,10 +166,10 @@ img{max-width:100%}
 <script>
 (function(){
   var slots=[],h,m;
-  for(h=9;h<=17;h++){for(m=0;m<60;m+=30){var t=h*60+m;if(t>=9*60+30 && t<=17*60+30){var hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0');slots.push(hh+':'+mm);}}}
+  for(h=9;h<=17;h++){for(m=0;m<60;m+=30){var t=h*60+m;if((t>=9*60+30 && t<=12*60) || (t>=14*60 && t<=17*60+30)){var hh=String(Math.floor(t/60)).padStart(2,'0'),mm=String(t%60).padStart(2,'0');slots.push(hh+':'+mm);}}}
   var dl=document.getElementById('rdv-slots');slots.forEach(function(s){var o=document.createElement('option');o.value=s;dl.appendChild(o);});
   var d=document.getElementById('rdv-date');
-  if(d){var today=new Date(),iso=today.toISOString().slice(0,10);d.min=iso;
+  if(d){var today=new Date(),iso=today.toISOString().slice(0,10);d.min=iso;var max=new Date(today.getFullYear(),today.getMonth()+1,today.getDate());d.max=max.toISOString().slice(0,10);
     d.addEventListener('change',function(){var day=new Date(d.value+'T12:00:00').getDay();if(day===0||day===6){alert('Choisissez un jour de semaine, du lundi au vendredi.');d.value='';}});}
 })();
 </script>
