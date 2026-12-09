@@ -657,5 +657,79 @@
         document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
       }
     </script>
+<!-- Agrandissement des photos : clic sur une image -->
+<style id="photo-zoom-style">
+  img{cursor:zoom-in}
+  #photo-zoom{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(14,9,6,.95);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:12px}
+  #photo-zoom.on{display:flex}
+  #photo-zoom img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;cursor:zoom-out;
+    border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.65);background:#fff}
+  #photo-zoom .pz-close{position:absolute;top:10px;right:10px;width:46px;height:46px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:46px;text-align:center;cursor:pointer;padding:0}
+  #photo-zoom .pz-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#f2e6d8;
+    font:13px/1.4 system-ui,sans-serif;opacity:.85;pointer-events:none}
+  body.photo-zoom-open{overflow:hidden}
+</style>
+<div id="photo-zoom" role="dialog" aria-modal="true" aria-label="Photo agrandie">
+  <button class="pz-close" type="button" aria-label="Fermer la photo">&times;</button>
+  <img alt="" />
+  <div class="pz-hint">Touchez pour fermer</div>
+</div>
+<script>
+(function(){
+  if (window.__photoZoomReady) return;
+  window.__photoZoomReady = true;
+  var box = document.getElementById('photo-zoom'),
+      big = box.querySelector('img'),
+      lastFocus = null;
+
+  function open(src, alt){
+    if (!src) return;
+    lastFocus = document.activeElement;
+    big.src = src;
+    big.alt = alt || '';
+    box.classList.add('on');
+    document.body.classList.add('photo-zoom-open');
+    if (alt) big.setAttribute('aria-label', alt); else big.removeAttribute('aria-label');
+  }
+  function close(){
+    box.classList.remove('on');
+    document.body.classList.remove('photo-zoom-open');
+    big.removeAttribute('src');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch(e){} }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (box.contains(t)) { e.preventDefault(); close(); return; }
+    if (t && t.tagName === 'IMG') {
+      e.preventDefault();
+      open(t.currentSrc || t.src, t.alt);
+    }
+  }, false);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && box.classList.contains('on')) { close(); return; }
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.tagName === 'IMG') {
+      e.preventDefault();
+      open(t.currentSrc || t.src, t.alt);
+    }
+  });
+
+  function tag(){
+    document.querySelectorAll('img').forEach(function(img){
+      if (img.closest('#photo-zoom')) return;
+      if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex','0');
+      img.setAttribute('role','button');
+      if (!img.hasAttribute('title')) img.setAttribute('title','Agrandir la photo');
+    });
+  }
+  tag();
+  document.addEventListener('DOMContentLoaded', tag);
+  setTimeout(tag, 1200);
+})();
+</script>
   </body>
 </html>
