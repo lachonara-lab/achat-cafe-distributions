@@ -453,13 +453,12 @@
                 <div class="ticks"><span>3</span><span>50</span><span>100</span><span>150</span></div>
               </div>
               <div class="sim-result" aria-live="polite">
-                <h3 id="simTitle"></h3>
-                <p id="simText"></p>
+                <img id="simPhoto" alt="" style="visibility:hidden" />
+                <div class="sim-result-txt">
+                  <h3 id="simTitle"></h3>
+                  <p id="simText"></p>
+                </div>
               </div>
-              <figure class="sim-photo">
-                <img id="simPhoto" alt="Machine conseillée" style="visibility:hidden" />
-                <figcaption id="simPhotoCap"></figcaption>
-              </figure>
             </div>
           </div>
         </div>
@@ -754,23 +753,23 @@
 </script>
   
 <style id="sim-photo-css">
-.sim-grid{grid-template-columns:1.05fr 1fr .9fr;align-items:stretch}
-.sim-photo{margin:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-  border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.sim-photo img{width:100%;max-height:200px;object-fit:contain;background:#fff;border-radius:10px;padding:8px}
-.sim-photo figcaption{color:#e2cbae;font-size:.8rem;font-weight:600;text-align:center;line-height:1.3}
+.sim-result{display:flex;gap:14px;align-items:center}
+.sim-result #simPhoto{flex:0 0 124px;width:124px;height:124px;object-fit:contain;
+  background:#fff;border-radius:10px;padding:6px;border:1px solid rgba(255,255,255,.22)}
+.sim-result-txt{min-width:0}
+.sim-result-txt h3{margin-bottom:2px}
 @media (max-width:820px){
-  .sim-grid{grid-template-columns:1fr;gap:12px}
-  .sim-photo{order:2}
-  .sim-result{order:3}
-  .sim-photo img{max-height:170px}
+  .sim-result{gap:11px;padding:13px}
+  .sim-result #simPhoto{flex:0 0 92px;width:92px;height:92px;padding:4px}
+  .sim-result-txt h3{font-size:1.12rem}
+  .sim-result p{font-size:.9rem}
 }
 </style>
 
 <script id="sim-photo-js">
 (function(){
   var range=document.getElementById('simRange'), title=document.getElementById('simTitle');
-  var photo=document.getElementById('simPhoto'), cap=document.getElementById('simPhotoCap');
+  var photo=document.getElementById('simPhoto');
   if(!range||!title||!photo) return;
   var sources={};
   document.querySelectorAll('.machine').forEach(function(m){
@@ -799,11 +798,10 @@
     var p=pick(t);
     if(p){
       if(photo.getAttribute('src')!==p.src) photo.setAttribute('src',p.src);
+      photo.alt='Machine conseillée : '+p.name;
       photo.style.visibility='visible';
-      if(cap) cap.textContent='Machine conseillée : '+p.name;
     } else {
       photo.style.visibility='hidden';
-      if(cap) cap.textContent='';
     }
   }
   if(window.MutationObserver) new MutationObserver(sync).observe(title,{childList:true,characterData:true,subtree:true});
