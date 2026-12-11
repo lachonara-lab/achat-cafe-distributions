@@ -241,22 +241,22 @@
         .contact-grid{grid-template-columns:repeat(2,1fr)}
       }
     
-      /* Loupe sur la capsule : agrandissement x2 suivant le curseur (proposition) */
-      .card,.machine{position:relative}
-      .prodwrap{display:block;position:relative;overflow:hidden;border-radius:10px;background:#fff;line-height:0}
-      .prodwrap > .prod{display:block;border-radius:0;transform-origin:var(--zx,50%) var(--zy,50%);transform:scale(1);transition:transform .4s cubic-bezier(.2,.7,.3,1),filter .4s ease}
+      /* Loupe x2 sur les capsules — section café uniquement (proposition) */
+      #coffeeGrid .card{position:relative}
+      #coffeeGrid .prodwrap{display:block;position:relative;overflow:hidden;border-radius:10px;background:#fff;line-height:0}
+      #coffeeGrid .prodwrap > .prod{display:block;border-radius:0;transform-origin:var(--zx,50%) var(--zy,50%);transform:scale(1);transition:transform .4s cubic-bezier(.2,.7,.3,1),filter .4s ease}
       @media (hover:hover) and (pointer:fine){
-        .card:hover,.machine:hover{z-index:30}
-        .card:hover .prodwrap,.machine:hover .prodwrap{overflow:visible}
-        .card:hover .prodwrap > .prod,.machine:hover .prodwrap > .prod{transform:scale(2);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+        #coffeeGrid .card:hover{z-index:30}
+        #coffeeGrid .card:hover .prodwrap{overflow:visible}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:scale(2);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
       }
       @media (hover:none){
-        .card:active .prodwrap,.machine:active .prodwrap{overflow:visible}
-        .card:active .prodwrap > .prod,.machine:active .prodwrap > .prod{transform:scale(1.8);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+        #coffeeGrid .card:active .prodwrap{overflow:visible}
+        #coffeeGrid .card:active .prodwrap > .prod{transform:scale(1.8);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
       }
       @media (prefers-reduced-motion: reduce){
-        .prodwrap > .prod{transition:none}
-        .card:hover .prodwrap > .prod,.machine:hover .prodwrap > .prod{transform:none;filter:none}
+        #coffeeGrid .prodwrap > .prod{transition:none}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:none;filter:none}
       }
 </style>
   <style id="more-style">
@@ -550,9 +550,10 @@
       var grid = document.getElementById('coffeeGrid');
       var countLine = document.getElementById('countLine');
 
-      // Loupe : cadre chaque visuel et suit le curseur pour un agrandissement x2
+      // Loupe réservée aux capsules de la section café
       function wrapProds(root){
         (root || document).querySelectorAll('img.prod').forEach(function(img){
+          if(!img.closest('#coffeeGrid')) return;
           var p = img.parentNode;
           if(p && p.classList && p.classList.contains('prodwrap')) return;
           var sp = document.createElement('span');
@@ -562,7 +563,7 @@
         });
       }
       function attachLens(root){
-        (root || document).querySelectorAll('.card, .machine').forEach(function(card){
+        (root || document).querySelectorAll('#coffeeGrid .card').forEach(function(card){
           var w = card.querySelector('.prodwrap');
           if(!w || w.getAttribute('data-lens')) return;
           w.setAttribute('data-lens','1');
