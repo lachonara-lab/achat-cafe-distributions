@@ -241,19 +241,24 @@
         .contact-grid{grid-template-columns:repeat(2,1fr)}
       }
     
-      /* Section cafés : visuels au même format carré, pleine largeur de carte */
-      #coffeeGrid .prodwrap{display:block;overflow:hidden;border-radius:10px;background:#fff;line-height:0}
+      /* Cafés : visuels carrés identiques, et loupe x2 qui dépasse du cadre au survol */
+      #coffeeGrid .card{position:relative}
+      #coffeeGrid .prodwrap{display:block;position:relative;overflow:hidden;border-radius:10px;background:#fff;line-height:0}
       #coffeeGrid .prodwrap > .prod,
-      #coffeeGrid .prod{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;background:#fff;border-radius:0;padding:4px;transform:scale(1);transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+      #coffeeGrid .prod{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;background:#fff;border-radius:0;padding:4px;transform:scale(1);transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .45s ease}
       @media (hover:hover) and (pointer:fine){
-        #coffeeGrid .card:hover .prodwrap > .prod{transform:scale(2)}
+        #coffeeGrid .card:hover{z-index:30}
+        #coffeeGrid .card:hover .prodwrap{overflow:visible}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:scale(2);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
       }
       @media (hover:none){
-        #coffeeGrid .card:active .prodwrap > .prod{transform:scale(1.9)}
+        #coffeeGrid .card:active{z-index:30}
+        #coffeeGrid .card:active .prodwrap{overflow:visible}
+        #coffeeGrid .card:active .prodwrap > .prod{transform:scale(1.9);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
       }
       @media (prefers-reduced-motion: reduce){
         #coffeeGrid .prodwrap > .prod{transition:none}
-        #coffeeGrid .card:hover .prodwrap > .prod{transform:none}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:none;filter:none}
       }
 </style>
   <style id="more-style">
