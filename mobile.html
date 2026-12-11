@@ -173,7 +173,20 @@
       .callbar a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem;white-space:nowrap}
       .callbar .call{flex:1.8;background:var(--crema);color:#221305}
       .callbar .mail{flex:1;border:1px solid #a97d55;color:var(--on-dark)}
-    </style>
+    
+      /* Cafés : visuels carrés identiques, loupe x1.9 au toucher */
+      #coffeeGrid .card{position:relative}
+      #coffeeGrid .prodwrap{display:block;position:relative;overflow:hidden;border-radius:9px;background:#fff;line-height:0}
+      #coffeeGrid .prodwrap > .prod,
+      #coffeeGrid .prod{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;background:#fff;border-radius:0;padding:4px;transform:scale(1);transition:transform .4s cubic-bezier(.2,.7,.3,1),filter .4s ease}
+      #coffeeGrid .card:active{z-index:30}
+      #coffeeGrid .card:active .prodwrap{overflow:visible}
+      #coffeeGrid .card:active .prodwrap > .prod{transform:scale(1.9);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+      @media (prefers-reduced-motion: reduce){
+        #coffeeGrid .prodwrap > .prod{transition:none}
+        #coffeeGrid .card:active .prodwrap > .prod{transform:none;filter:none}
+      }
+</style>
   <style id="more-style">
   .machine .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:.95rem}
   .machine .more:hover{opacity:.8}
@@ -375,7 +388,7 @@
             <h2>Combien de cafés par jour&nbsp;?</h2>
             <p>Faites glisser : on vous dit quelle machine correspond.</p>
             <div class="sim-num"><span id="simVal">9</span> <small>cafés / jour</small></div>
-            <input type="range" id="simRange" min="1" max="150" value="9" step="1" aria-label="Nombre de cafés par jour" />
+            <input type="range" id="simRange" min="3" max="150" value="3" step="1" aria-label="Nombre de cafés par jour" />
             <div class="ticks"><span>1</span><span>50</span><span>100</span><span>150</span></div>
             <div class="sim-result" aria-live="polite">
               <h3 id="simTitle"></h3>
@@ -458,6 +471,17 @@
       var grid = document.getElementById('coffeeGrid');
       var countLine = document.getElementById('countLine');
 
+      // Loupe réservée aux capsules de la section café
+      function wrapProds(root){
+        (root || document).querySelectorAll('#coffeeGrid img.prod').forEach(function(img){
+          var p = img.parentNode;
+          if(p && p.classList && p.classList.contains('prodwrap')) return;
+          var sp = document.createElement('span');
+          sp.className = 'prodwrap';
+          p.insertBefore(sp, img);
+          sp.appendChild(img);
+        });
+      }
       function renderCoffees(filter){
         grid.innerHTML = '';
         var n = 0;
@@ -472,6 +496,7 @@
           }
           card.innerHTML = html;
           grid.appendChild(card);
+          wrapProds(card);
         });
         countLine.textContent = n + (n > 1 ? ' boissons affichées' : ' boisson affichée');
         requestAnimationFrame(function(){
@@ -479,6 +504,7 @@
         });
       }
       renderCoffees('all');
+      wrapProds(document);
 
       document.querySelectorAll('[data-filter]').forEach(function(btn){
         btn.addEventListener('click', function(){
