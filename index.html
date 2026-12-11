@@ -251,7 +251,27 @@
         .grid{grid-template-columns:repeat(3,1fr)}
         .contact-grid{grid-template-columns:repeat(2,1fr)}
       }
-    </style>
+    
+      /* Cafés : visuels carrés identiques, et loupe x2 qui dépasse du cadre au survol */
+      #coffeeGrid .card{position:relative}
+      #coffeeGrid .prodwrap{display:block;position:relative;overflow:hidden;border-radius:10px;background:#fff;line-height:0}
+      #coffeeGrid .prodwrap > .prod,
+      #coffeeGrid .prod{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:contain;background:#fff;border-radius:0;padding:4px;transform:scale(1);transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .45s ease}
+      @media (hover:hover) and (pointer:fine){
+        #coffeeGrid .card:hover{z-index:30}
+        #coffeeGrid .card:hover .prodwrap{overflow:visible}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:scale(2);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+      }
+      @media (hover:none){
+        #coffeeGrid .card:active{z-index:30}
+        #coffeeGrid .card:active .prodwrap{overflow:visible}
+        #coffeeGrid .card:active .prodwrap > .prod{transform:scale(1.9);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+      }
+      @media (prefers-reduced-motion: reduce){
+        #coffeeGrid .prodwrap > .prod{transition:none}
+        #coffeeGrid .card:hover .prodwrap > .prod{transform:none;filter:none}
+      }
+</style>
   <style id="more-style">
   .machine .more{display:inline-block;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-size:.95rem}
   .machine .more:hover{opacity:.8}
@@ -546,6 +566,17 @@
       var grid = document.getElementById('coffeeGrid');
       var countLine = document.getElementById('countLine');
 
+      // Loupe réservée aux capsules de la section café
+      function wrapProds(root){
+        (root || document).querySelectorAll('#coffeeGrid img.prod').forEach(function(img){
+          var p = img.parentNode;
+          if(p && p.classList && p.classList.contains('prodwrap')) return;
+          var sp = document.createElement('span');
+          sp.className = 'prodwrap';
+          p.insertBefore(sp, img);
+          sp.appendChild(img);
+        });
+      }
       function renderCoffees(filter){
         grid.innerHTML = '';
         var n = 0;
@@ -560,6 +591,7 @@
           }
           card.innerHTML = html;
           grid.appendChild(card);
+          wrapProds(card);
         });
         countLine.textContent = n + (n > 1 ? ' boissons affichées' : ' boisson affichée');
         requestAnimationFrame(function(){
@@ -567,6 +599,7 @@
         });
       }
       renderCoffees('all');
+      wrapProds(document);
 
       document.querySelectorAll('[data-filter]').forEach(function(btn){
         btn.addEventListener('click', function(){
